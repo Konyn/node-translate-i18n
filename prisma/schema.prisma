@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model System {
+  id         Int      @id @default(autoincrement())
+  language   String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt()
+}
+
+model Device {
+  id          Int      @id @default(autoincrement())
+  name        String   @default("")
+  code        String   @unique
+  description String
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt()
+
+  deviceTypeId Int
+  deviceType   DeviceTypes @relation(fields: [deviceTypeId], references: [id])
+}
+
+model DeviceTypes {
+  id         Int      @id @default(autoincrement())
+  name       String   @default("")
+  code       String   @unique
+  devices    Device[]
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt()
+}

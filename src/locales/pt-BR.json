@@ -1,0 +1,14 @@
+{
+  "device": {
+    "smartphone": "Celular",
+    "tablet": "Tablet"
+  },
+  "deviceType": {
+    "android": "Android",
+    "ios": "iOS"
+  },
+  "description": {
+    "smartphone": "Dispositivo móvel",
+    "tablet": "Dispositivo portátil de tela grande"
+  }
+}
